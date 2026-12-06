@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0f10">
+  <meta name="description" content="Explore school, council and private group transport with Clydach Mini Travel across South Wales and Somerset.">
+  <title>Clydach Mini Travel | Local passenger transport</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enquiry.css">
+  <script src="main.js" defer></script>
+  <script src="enquiry.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 52 48">
+      <path fill="currentColor" fill-rule="evenodd" d="M48 3H23a21 21 0 0 0 0 42h14l5-7H23a14 14 0 1 1 0-28h20l5-7Zm-8 11H23a10 10 0 0 0 0 20h21l5-7H23a3 3 0 1 1 0-6h12l5-7Z"/>
+    </symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="arrow-east" viewBox="0 0 24 24"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container masthead">
+      <a class="brand" href="#top" aria-label="Clydach Mini Travel home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="wordmark"><strong>Clydach</strong><span>Mini Travel</span></span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#services">Our services</a>
+        <a href="#coverage">Areas we cover</a>
+        <a href="#about">About us</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button button-dark header-enquiry" type="button" data-enquiry="general">Make an enquiry <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="assets/valley-journey.webp" alt="" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <p class="overline"><span class="line"></span> Local passenger transport</p>
+        <h1 id="hero-title">Your journey,<br><em>in good hands.</em></h1>
+        <p class="hero-description">School transport and private minibus hire across South Wales and Somerset.</p>
+        <div class="hero-actions">
+          <button type="button" class="button button-peach" data-enquiry="general">Make an enquiry <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+          <a href="#services" class="hero-services">Explore services <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="coverage-strip">
+      <div class="container strip-inner">
+        <span class="strip-title"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Our coverage</span>
+        <ul class="route-stops" aria-label="Areas served"><li>Swansea Valley</li><li>Neath Port Talbot</li><li>Somerset</li></ul>
+        <a class="strip-link" href="#coverage">Explore areas <svg class="icon" aria-hidden="true"><use href="#arrow-east"/></svg></a>
+      </div>
+    </div>
+
+    <section class="services-section container" id="services" aria-labelledby="services-title">
+      <p class="overline"><span class="line"></span> Our services</p>
+      <div class="section-intro">
+        <h2 id="services-title">Find your journey.</h2>
+        <p>Choose a service to find out more or ask the team about your plans.</p>
+      </div>
+      <div class="service-grid">
+        <details class="service">
+          <summary>
+            <img class="card-photo" src="assets/school-travel.webp" alt="" loading="lazy" width="600" height="380">
+            <span class="card-body"><span class="card-label">Families &amp; carers</span><span class="card-title">School transport</span><span class="expand"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></span>
+          </summary>
+          <div class="card-details"><p>Ask about a home-to-school journey, a change to your child's route or the support a passenger may need.</p><button class="text-action" type="button" data-enquiry="school">Ask about school transport <svg class="icon" aria-hidden="true"><use href="#arrow-east"/></svg></button></div>
+        </details>
+        <details class="service">
+          <summary>
+            <img class="card-photo" src="assets/council-travel.webp" alt="" loading="lazy" width="600" height="380">
+            <span class="card-body"><span class="card-label">Schools &amp; local authorities</span><span class="card-title">Contract transport</span><span class="expand"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></span>
+          </summary>
+          <div class="card-details"><p>Discuss a regular route for your school or local authority, from pick-up areas and timings to passenger support.</p><button class="text-action" type="button" data-enquiry="council">Discuss a contract <svg class="icon" aria-hidden="true"><use href="#arrow-east"/></svg></button></div>
+        </details>
+        <details class="service">
+          <summary>
+            <img class="card-photo" src="assets/private-travel.webp" alt="" loading="lazy" width="600" height="380">
+            <span class="card-body"><span class="card-label">Groups &amp; individuals</span><span class="card-title">Private hire</span><span class="expand"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></span>
+          </summary>
+          <div class="card-details"><p>Planning a group journey? Tell the team where you want to go, when you want to travel and how many people will be joining you.</p><button class="text-action" type="button" data-enquiry="private">Ask about private hire <svg class="icon" aria-hidden="true"><use href="#arrow-east"/></svg></button></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="coverage-section" id="coverage" aria-labelledby="coverage-title">
+      <div class="coverage-grid container">
+        <div class="coverage-heading">
+          <p class="overline"><span class="line"></span> Areas we cover</p>
+          <h2 id="coverage-title">Where we travel.</h2>
+          <p>Ask about a regular route or a one-off trip. Share your pick-up point and destination with the team.</p>
+        </div>
+        <div class="region-list">
+          <details class="region" open><summary><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span>South Wales</span><span class="region-plus" aria-hidden="true"></span></summary><div><p>Enquire about school, council and private journeys in the Swansea Valley and Neath Port Talbot.</p><button class="text-action" type="button" data-enquiry="general">Ask about your route <svg class="icon" aria-hidden="true"><use href="#arrow-east"/></svg></button></div></details>
+          <details class="region"><summary><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span>Somerset</span><span class="region-plus" aria-hidden="true"></span></summary><div><p>Share your pick-up point and destination to check whether the team can cover your Somerset journey.</p><button class="text-action" type="button" data-enquiry="general">Ask about your route <svg class="icon" aria-hidden="true"><use href="#arrow-east"/></svg></button></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section container" id="about" aria-labelledby="about-title">
+      <div><p class="overline"><span class="line"></span> About Clydach</p><h2 id="about-title">Clydach Mini Travel</h2></div>
+      <div><p>We’re a passenger transport operator serving communities in South Wales and Somerset. Our work brings together regular school and council journeys and private hire for groups.</p><button class="button button-dark" type="button" data-enquiry="general">Get in touch <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner">
+    <a class="brand" href="#top" aria-label="Clydach Mini Travel home"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span class="wordmark"><strong>Clydach</strong><span>Mini Travel</span></span></a>
+    <span>South Wales &amp; Somerset</span>
+    <a class="footer-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+  </div></footer>
+</body>
+</html>
