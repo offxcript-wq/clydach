@@ -346,7 +346,7 @@ main:has(.page-view:target) > :is(.journey-sequence, #journeys, #area) { display
   object-position: 50% 50%;
 }
 .aisle-film { display: none; pointer-events: none; }
-.arrival-still { display: contents; }
+.aisle-view picture { display: contents; }
 .journey-sequence:not(.scroll-ready) .aisle-view figcaption { bottom: 207svh; }
 .aisle-view::after {
   content: ""; position: absolute; inset: 68% 0 0;
@@ -358,7 +358,7 @@ main:has(.page-view:target) > :is(.journey-sequence, #journeys, #area) { display
   .scroll-ready .arrival { position: sticky; top: 0; height: var(--frame-height); }
   .scroll-ready .aisle-view { inset: 0; opacity: var(--aisle-opacity, 0); pointer-events: none; }
   .scroll-ready .aisle-photo {
-    transform: perspective(1100px) scale(var(--aisle-scale, 1.12)) rotateX(var(--aisle-tilt, 9deg));
+    transform: perspective(1100px) scale(var(--aisle-scale, 1.08)) rotateX(var(--aisle-tilt, 9deg));
     transform-origin: 54% 37%;
   }
   .scroll-ready .aisle-film, .scroll-ready .front-view, .scroll-ready .road-view {
@@ -373,8 +373,7 @@ main:has(.page-view:target) > :is(.journey-sequence, #journeys, #area) { display
     opacity: var(--road-fallback, 0);
     transform: scale(var(--road-scale, 1));
   }
-  .scroll-ready .aisle-film.is-ready ~ .arrival-still .road-view,
-  .scroll-ready .aisle-film.is-ready + .front-view { opacity: 0; }
+  .scroll-ready .aisle-film.is-ready ~ picture img { opacity: 0; }
   .scroll-ready .aisle-view figcaption, .scroll-ready .aisle-view::after { opacity: var(--cabin-copy, 1); }
   .scroll-ready.near-services .enter-link:not(:focus-visible) { visibility: hidden; }
   .scroll-ready .light-strip {

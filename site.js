@@ -190,19 +190,21 @@ async function loadJourneyFilm() {
   const source = portraitJourney.matches ? aisleFilm.dataset.portraitSrc : aisleFilm.dataset.src;
   aisleFilm.preload = 'auto';
   if (/^https?:/.test(new URL(source, document.baseURI).protocol)) {
-    // A local blob supports precise reverse seeks even on static hosts without byte ranges.
     try {
-      const response = await fetch(source, { signal });
-      if (!response.ok) return;
-      const blob = await response.blob();
-      if (!signal.aborted) aisleFilm.src = URL.createObjectURL(blob);
-      return;
+      // Let the browser stream the required frames when the host supports byte ranges.
+      const response = await fetch(source, { signal, headers: { Range: 'bytes=0-1' } });
+      if (response.status === 200) {
+        // This host sent the whole movie. A local blob makes it seekable in both directions.
+        const blob = await response.blob();
+        if (!signal.aborted) aisleFilm.src = URL.createObjectURL(blob);
+        return;
+      }
     } catch {
       if (signal.aborted) return;
       // Let the media element try the original URL if fetch is unavailable.
     }
   }
-  aisleFilm.src = source;
+  if (!signal.aborted) aisleFilm.src = source;
 }
 
 portraitJourney.addEventListener('change', () => {
@@ -225,7 +227,7 @@ function seekAisleFilm() {
   const time = Math.min(targetFilmTime, aisleFilm.duration - 1 / 24);
   const gap = Math.abs(aisleFilm.currentTime - time);
   if (gap >= 1 / 48) {
-    if (gap > 1) aisleFilm.classList.remove('is-ready');
+    // Keep the last decoded frame on screen until the browser presents the next one.
     aisleFilm.currentTime = time;
   } else if (aisleFilm.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
     aisleFilm.classList.add('is-ready');
@@ -296,18 +298,18 @@ function paintJourney() {
   frame.style.setProperty('--caption', smoothStep(.61, .76, overhead) * (1 - enterAisle));
   frame.style.setProperty('--outside-copy', 1 - smoothStep(.23, .39, overhead));
   frame.style.setProperty('--aisle-opacity', enterAisle);
-  frame.style.setProperty('--aisle-scale', 1.12 - .12 * lookForward + 3 * alongAisle);
+  frame.style.setProperty('--aisle-scale', 1.08 - .08 * lookForward + .10 * alongAisle);
   frame.style.setProperty('--aisle-tilt', (9 * (1 - lookForward)) + 'deg');
   frame.style.setProperty('--film-opacity', lookForward);
-  frame.style.setProperty('--glass-fallback', smoothStep(.75, .94, alongAisle));
-  frame.style.setProperty('--glass-scale', 1 + 1.8 * smoothStep(0, .26, alongRoad));
+  frame.style.setProperty('--glass-fallback', smoothStep(.48, .90, alongAisle));
+  frame.style.setProperty('--glass-scale', 1 + .12 * smoothStep(0, .26, alongRoad));
   frame.style.setProperty('--road-fallback', smoothStep(.05, .23, alongRoad));
   frame.style.setProperty('--road-scale', 1.1 - .1 * alongRoad);
   frame.style.setProperty('--cabin-copy', 1 - smoothStep(0, .12, alongRoad));
   sequence.classList.toggle('near-services', progress > .94);
   // A shared windscreen frame joins the two five-second camera moves.
   targetFilmTime = Math.round((alongAisle + alongRoad) * 120) / 24;
-  if (progress > .12 && !filmRequest) loadJourneyFilm();
+  if (progress > .015 && !filmRequest) loadJourneyFilm();
   seekAisleFilm();
   if (ticking && entrance < 1) queueJourneyPaint();
 }

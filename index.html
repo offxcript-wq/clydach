@@ -21,10 +21,16 @@
       <canvas class="turn-view" width="560" height="560" data-atlas="assets/shuttle-turn.webp" aria-hidden="true"></canvas>
     </div>
     <figure class="aisle-view">
-      <img class="aisle-photo" src="assets/3d-cabin.webp" alt="Inside the Clydach minibus, rows of passenger seats flank the aisle leading to the driver's cab.">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="assets/3d-cabin-portrait.webp">
+        <img class="aisle-photo" src="assets/3d-cabin.webp" alt="Inside the Clydach minibus, rows of passenger seats flank the aisle leading to the driver's cab.">
+      </picture>
       <video class="aisle-film" data-src="assets/aisle-to-highway.mp4" data-portrait-src="assets/aisle-to-highway-portrait.mp4" preload="none" muted playsinline aria-hidden="true"></video>
-      <img class="front-view" src="assets/3d-windscreen.webp" alt="From the front of the minibus, the motorway stretches ahead through the windscreen.">
-      <picture class="arrival-still">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="assets/3d-windscreen-portrait.webp">
+        <img class="front-view" src="assets/3d-windscreen.webp" alt="From the front of the minibus, the motorway stretches ahead through the windscreen.">
+      </picture>
+      <picture>
         <source media="(max-aspect-ratio: 3/4)" srcset="assets/highway-transit-portrait.webp">
         <img class="road-view" src="assets/highway-transit.webp" alt="The Clydach minibus travels along a divided motorway.">
       </picture>
