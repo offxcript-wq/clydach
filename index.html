@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clydach Mini Travel | Local passenger transport</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#journeys">Skip to content</a>
+<button class="menu-trigger" type="button" aria-controls="site-menu" aria-haspopup="dialog" aria-expanded="false" hidden><i class="menu-lines" aria-hidden="true"></i>Menu</button>
+<main id="main" tabindex="-1">
+  <section class="journey-sequence" aria-labelledby="arrival-title">
+    <div class="arrival">
+    <div class="light-strip" aria-hidden="true"></div>
+    <div class="camera-rig">
+      <img class="seat-view" src="assets/shuttle-open.webp" alt="Overhead concept model of the Clydach minibus with the roof removed to show the passenger seats.">
+      <img class="roof-view" src="assets/shuttle-roof.webp" alt="">
+      <img class="hero-view" src="assets/shuttle-hero.webp" alt="Clydach concept minibus in pearl, dark glass and copper livery." fetchpriority="high">
+      <canvas class="turn-view" width="560" height="560" data-atlas="assets/shuttle-turn.webp" aria-hidden="true"></canvas>
+    </div>
+    <figure class="aisle-view">
+      <img class="aisle-photo" src="assets/mall-cabin.webp" alt="Looking between the passenger seats towards the shopping centre ahead.">
+      <video class="aisle-film" data-src="assets/aisle-to-mall.mp4" data-portrait-src="assets/aisle-to-mall-portrait.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+      <img class="front-view" src="assets/mall-windscreen.webp" alt="The shopping centre entrance comes into view through the minibus windscreen.">
+      <picture class="arrival-still">
+        <source media="(max-aspect-ratio: 3/4)" srcset="assets/mall-arrival-portrait.webp">
+        <img class="road-view" src="assets/mall-arrival.webp" alt="At the shopping centre drop-off, a glass canopy shelters the entrance just beyond the kerb.">
+      </picture>
+      <figcaption>Inside the minibus<span>Passenger-eye concept view</span></figcaption>
+    </figure>
+    <p class="cabin-label">Passenger cabin<span>Overhead concept view</span></p>
+    <header class="entry-nav">
+      <a class="wordmark" href="#main" aria-label="Clydach Mini Travel home">Clydach<span>Mini Travel</span></a>
+      <nav aria-label="Main navigation"><a href="#area">Areas covered</a><button data-enquiry>Make an enquiry <span aria-hidden="true">↗</span></button></nav>
+    </header>
+    <div class="arrival-copy"><h1 id="arrival-title">Local minibus<br>travel<span>.</span></h1><p>South Wales &amp; Somerset</p>
+      <button type="button" class="replay-intro" hidden><span aria-hidden="true">↻</span> Replay entrance</button>
+    </div>
+    <span class="scroll-hint" aria-hidden="true">Scroll to look inside ↓</span>
+    <a class="enter-link" href="#journeys">Explore services <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section id="journeys" class="spread" aria-labelledby="desk-title" tabindex="-1">
+  <header class="desk-heading">
+    <h2 id="desk-title">Journey desk<span>.</span></h2>
+    <p>Local minibus travel for South Wales and Somerset.<br>Choose a service to get in touch.</p>
+  </header>
+  <section class="services" id="services" aria-label="Choose a service">
+    <details name="service" open>
+      <summary id="school-transport">School transport</summary>
+      <div class="service-body"><p>For families, schools and councils organising home-to-school travel, including journeys for pupils with additional needs.</p>
+      <button data-enquiry="School or council transport">Ask about school transport <span aria-hidden="true">→</span></button></div>
+    </details>
+    <details name="service">
+      <summary id="private-hire">Private hire</summary>
+      <div class="service-body"><p>Planning a group trip? Tell us where you’re going, when you want to travel and how many people are coming.</p>
+      <button data-enquiry="Private hire">Discuss a group trip <span aria-hidden="true">→</span></button></div>
+    </details>
+    <details name="service">
+      <summary id="journey-support">Journey support</summary>
+      <div class="service-body"><p>Have a question about an existing journey? Tell the team which journey you’re asking about and how they can help.</p>
+      <button data-enquiry="Existing journey">Ask about an existing journey <span aria-hidden="true">→</span></button></div>
+    </details>
+  </section>
+  <aside class="poster" aria-label="Illustrated service area poster">
+    <img src="assets/valley-poster.webp" alt="A copper and cream illustration of a minibus winding through a Welsh valley." loading="lazy">
+    <div class="poster-caption"><span aria-hidden="true">↙</span> South Wales<br>&amp; Somerset</div>
+  </aside>
+</section>
+<section class="coverage" id="area" aria-labelledby="area-title" tabindex="-1">
+  <h2 id="area-title">Areas covered</h2>
+  <p>Travelling in South Wales or Somerset? Give us your pick-up point and destination and we’ll check the route.</p>
+  <button data-enquiry="Area coverage">Check a route <span aria-hidden="true">↗</span></button>
+</section>
+</main>
+<footer><span>Clydach Mini Travel Limited</span><a href="#main">Back to top ↑</a></footer>
+<dialog id="site-menu" aria-label="Site menu">
+  <div class="menu-layout">
+    <div class="menu-column">
+      <div class="menu-heading">
+        <button type="button" class="menu-close" aria-label="Close menu" autofocus>×</button>
+        <span class="wordmark">Clydach<span>Mini Travel</span></span>
+      </div>
+      <nav class="menu-navigation" aria-label="Site navigation">
+        <div class="menu-primary">
+          <a href="#main" data-menu-preview="minibus">Our minibus</a>
+          <a href="#journeys" data-menu-preview="services">Our services</a>
+          <a href="#area" data-menu-preview="coverage">Areas covered</a>
+          <a href="#journey-support" data-menu-preview="support">Journey support</a>
+        </div>
+        <div class="menu-secondary">
+          <a href="#school-transport">School transport</a>
+          <a href="#private-hire">Private hire</a>
+        </div>
+      </nav>
+      <button class="menu-enquiry" type="button" data-enquiry>Make an enquiry <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="menu-media" aria-hidden="true">
+      <video data-preview="minibus" data-src="assets/menu-minibus.mp4" poster="assets/menu-minibus.webp" preload="none" muted playsinline></video>
+      <video data-preview="services" data-src="assets/menu-services.mp4" poster="assets/mall-cabin.webp" preload="none" muted playsinline></video>
+      <video data-preview="coverage" data-src="assets/menu-coverage.mp4" poster="assets/mall-arrival.webp" preload="none" muted playsinline></video>
+      <video data-preview="support" data-src="assets/menu-support.mp4" poster="assets/mall-windscreen.webp" preload="none" muted playsinline></video>
+    </div>
+  </div>
+</dialog>
+<dialog id="enquiry" aria-labelledby="form-title">
+  <button type="button" class="close" aria-label="Close enquiry">×</button>
+  <h2 id="form-title">Make an enquiry</h2>
+  <p class="notice">Design preview. Use sample details to try the form. Enquiries stay in this window.</p>
+  <form>
+    <label>Enquiry type<select name="type"><option>General enquiry</option><option>School or council transport</option><option>Private hire</option><option>Existing journey</option><option>Area coverage</option></select></label>
+    <label>Your name<input name="name" autocomplete="off" required maxlength="120"></label>
+    <label>Email address<input type="email" name="email" autocomplete="off" required maxlength="254"></label>
+    <label>Your message<textarea name="message" rows="3" required maxlength="2000"></textarea></label>
+    <button class="pill dark" type="submit">Review enquiry <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="review" hidden><dl></dl><button class="pill dark" type="button" id="edit">Edit details</button><button type="button" class="finish">Finish preview</button></div>
+</dialog>
+</body>
+</html>
