@@ -33,7 +33,7 @@
     <p class="cabin-label">Passenger cabin<span>Overhead concept view</span></p>
     <header class="entry-nav">
       <a class="wordmark" href="#main" aria-label="Clydach Mini Travel home">Clydach<span>Mini Travel</span></a>
-      <nav aria-label="Main navigation"><a href="#area">Areas covered</a><button data-enquiry>Make an enquiry <span aria-hidden="true">↗</span></button></nav>
+      <nav aria-label="Main navigation"><a href="#page-areas-covered">Areas covered</a><button data-enquiry>Make an enquiry <span aria-hidden="true">↗</span></button></nav>
     </header>
     <div class="arrival-copy"><h1 id="arrival-title">Local minibus<br>travel<span>.</span></h1><p>South Wales &amp; Somerset</p>
       <button type="button" class="replay-intro" hidden><span aria-hidden="true">↻</span> Replay entrance</button>
@@ -74,6 +74,65 @@
   <p>Travelling in South Wales or Somerset? Give us your pick-up point and destination and we’ll check the route.</p>
   <button data-enquiry="Area coverage">Check a route <span aria-hidden="true">↗</span></button>
 </section>
+<div class="site-pages">
+  <header class="page-header"><a class="wordmark" href="#main" aria-label="Clydach Mini Travel home">Clydach<span>Mini Travel</span></a></header>
+  <article class="page-view" id="page-services" tabindex="-1" aria-labelledby="page-services-title">
+    <div class="page-copy">
+      <h1 id="page-services-title">Services</h1>
+      <dl>
+        <dt>School and council transport</dt>
+        <dd>Ask about a regular school route or discuss travel for a pupil with additional needs.</dd>
+        <dt>Airport transfers</dt>
+        <dd>Give us your airport, flight time, passenger numbers and luggage details.</dd>
+        <dt>Private hire, events and group travel</dt>
+        <dd>Planning a wedding, club outing or day trip? Tell us where to collect your group and when you’d like to return.</dd>
+      </dl>
+      <button type="button" class="page-enquiry" data-enquiry="">Plan a journey <span aria-hidden="true">↗</span></button>
+    </div>
+  </article>
+  <article class="page-view" id="page-fleet" tabindex="-1" aria-labelledby="page-fleet-title">
+    <div class="page-copy">
+      <h1 id="page-fleet-title">Fleet</h1>
+      <p>Ask which minibus is available for your date and how much room it has for passengers and luggage.</p>
+      <p>If anyone in your group needs step-free boarding or space for a wheelchair or mobility aid, tell us what they need so we can check the vehicle.</p>
+      <button type="button" class="page-enquiry" data-enquiry="">Ask about a vehicle <span aria-hidden="true">↗</span></button>
+    </div>
+    <figure class="page-image"><img src="assets/shuttle-open.webp" alt="Overhead concept view of the minibus showing its seats and centre aisle." loading="lazy"><figcaption>Minibus concept</figcaption></figure>
+  </article>
+  <article class="page-view" id="page-areas-covered" tabindex="-1" aria-labelledby="page-areas-title">
+    <div class="page-copy">
+      <h1 id="page-areas-title">Areas covered</h1>
+      <p>We cover Swansea Valley and Neath Port Talbot in South Wales, as well as Somerset.</p>
+      <p>Share your pick-up point and destination so we can check your route. Include any extra stops your group needs along the way.</p>
+      <button type="button" class="page-enquiry" data-enquiry="Area coverage">Check a route <span aria-hidden="true">↗</span></button>
+    </div>
+    <figure class="page-image"><img src="assets/valley-poster.webp" alt="A minibus follows the winding road through an illustrated Welsh valley." loading="lazy"></figure>
+  </article>
+  <article class="page-view" id="page-safety-and-standards" tabindex="-1" aria-labelledby="page-safety-title">
+    <div class="page-copy">
+      <h1 id="page-safety-title">Safety and standards</h1>
+      <p>Parents and carers can ask how drivers are vetted, how safeguarding works on a school route or who to speak to about a journey concern.</p>
+      <p>If you’re arranging transport for a school or council, tell us which licensing, insurance or safeguarding documents you need to review.</p>
+      <button type="button" class="page-enquiry" data-enquiry="">Ask a safety question <span aria-hidden="true">↗</span></button>
+    </div>
+  </article>
+  <article class="page-view" id="page-about" tabindex="-1" aria-labelledby="page-about-title">
+    <div class="page-copy">
+      <h1 id="page-about-title">About</h1>
+      <p>Clydach Mini Travel carries passengers for schools, councils and private groups across South Wales and Somerset.</p>
+      <p>Our journeys range from regular home-to-school runs to one-off trips for groups travelling together.</p>
+      <button type="button" class="page-enquiry" data-enquiry="">Get in touch <span aria-hidden="true">↗</span></button>
+    </div>
+  </article>
+  <article class="page-view" id="page-contact" tabindex="-1" aria-labelledby="page-contact-title">
+    <div class="page-copy">
+      <h1 id="page-contact-title">Contact</h1>
+      <p>For a new journey, include your travel date, pick-up point, destination and passenger numbers.</p>
+      <p>For a question about an existing journey, choose “Existing journey” in the form and include the date and route.</p>
+      <button type="button" class="page-enquiry" data-enquiry="">Make an enquiry <span aria-hidden="true">↗</span></button>
+    </div>
+  </article>
+</div>
 </main>
 <footer><span>Clydach Mini Travel Limited</span><a href="#main">Back to top ↑</a></footer>
 <dialog id="site-menu" aria-label="Site menu">
@@ -85,23 +144,24 @@
       </div>
       <nav class="menu-navigation" aria-label="Site navigation">
         <div class="menu-primary">
-          <a href="#main" data-menu-preview="minibus">Our minibus</a>
-          <a href="#journeys" data-menu-preview="services">Our services</a>
-          <a href="#area" data-menu-preview="coverage">Areas covered</a>
-          <a href="#journey-support" data-menu-preview="support">Journey support</a>
-        </div>
-        <div class="menu-secondary">
-          <a href="#school-transport">School transport</a>
-          <a href="#private-hire">Private hire</a>
+          <a href="#main" data-menu-preview="home" aria-current="page">Home</a>
+          <a href="#page-services" data-menu-preview="services">Services</a>
+          <a href="#page-fleet" data-menu-preview="fleet">Fleet</a>
+          <a href="#page-areas-covered" data-menu-preview="coverage">Areas covered</a>
+          <a href="#page-safety-and-standards" data-menu-preview="safety">Safety and standards</a>
+          <a href="#page-about" data-menu-preview="about">About</a>
+          <a href="#page-contact" data-menu-preview="contact">Contact</a>
         </div>
       </nav>
-      <button class="menu-enquiry" type="button" data-enquiry>Make an enquiry <span aria-hidden="true">↗</span></button>
     </div>
     <div class="menu-media" aria-hidden="true">
-      <video data-preview="minibus" data-src="assets/menu-minibus.mp4" poster="assets/menu-minibus.webp" preload="none" muted playsinline></video>
+      <video data-preview="home" data-src="assets/menu-minibus.mp4" poster="assets/menu-minibus.webp" preload="none" muted playsinline></video>
       <video data-preview="services" data-src="assets/menu-services.mp4" poster="assets/mall-cabin.webp" preload="none" muted playsinline></video>
+      <img data-preview="fleet" src="assets/shuttle-open.webp" alt="" loading="lazy">
       <video data-preview="coverage" data-src="assets/menu-coverage.mp4" poster="assets/mall-arrival.webp" preload="none" muted playsinline></video>
-      <video data-preview="support" data-src="assets/menu-support.mp4" poster="assets/mall-windscreen.webp" preload="none" muted playsinline></video>
+      <video data-preview="safety" data-src="assets/menu-support.mp4" poster="assets/mall-windscreen.webp" preload="none" muted playsinline></video>
+      <img data-preview="about" src="assets/valley-poster.webp" alt="" loading="lazy">
+      <img data-preview="contact" src="assets/menu-minibus.webp" alt="" loading="lazy">
     </div>
   </div>
 </dialog>

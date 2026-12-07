@@ -11,7 +11,6 @@ function showForm() {
 
 document.querySelectorAll('[data-enquiry]').forEach(button => {
   button.addEventListener('click', () => {
-    if (siteMenu.contains(button)) closeMenu();
     form.reset();
     showForm();
     form.elements.type.value = button.dataset.enquiry || 'General enquiry';
@@ -57,7 +56,10 @@ const siteMenu = document.querySelector('#site-menu');
 const menuTrigger = document.querySelector('.menu-trigger');
 const previewWidth = matchMedia('(min-width: 700px)');
 const menuLinks = siteMenu.querySelectorAll('[data-menu-preview]');
-const menuFilms = siteMenu.querySelectorAll('[data-preview]');
+const menuMedia = siteMenu.querySelectorAll('[data-preview]');
+const skipLink = document.querySelector('.skip');
+const backToTop = document.querySelector('footer a');
+const homeTitle = document.title;
 let activeMenuLink = null;
 
 function setMenuPreview(link) {
@@ -66,16 +68,17 @@ function setMenuPreview(link) {
   activeMenuLink = link;
   siteMenu.classList.toggle('has-preview', Boolean(link));
   for (const item of menuLinks) item.classList.toggle('is-current', item === link);
-  for (const film of menuFilms) {
-    const selected = film.dataset.preview === link?.dataset.menuPreview;
-    film.classList.toggle('is-current', selected);
+  for (const media of menuMedia) {
+    const selected = media.dataset.preview === link?.dataset.menuPreview;
+    media.classList.toggle('is-current', selected);
+    if (!(media instanceof HTMLVideoElement)) continue;
     if (!selected || motionPreference.matches) {
-      film.pause();
+      media.pause();
       continue;
     }
-    if (!film.hasAttribute('src')) film.src = film.dataset.src;
-    film.currentTime = 0;
-    film.play().catch(() => {}); // The poster remains if the browser declines playback.
+    if (!media.hasAttribute('src')) media.src = media.dataset.src;
+    media.currentTime = 0;
+    media.play().catch(() => {}); // The poster remains if the browser declines playback.
   }
 }
 
@@ -101,10 +104,7 @@ siteMenu.addEventListener('cancel', event => {
 siteMenu.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    const destination = document.querySelector(link.hash);
-    if (destination.matches('summary')) destination.parentElement.open = true;
     closeMenu();
-    destination.focus({ preventScroll: true });
     return; // The link's default action updates the hash and scrolls to the destination.
   }
   if (event.target !== siteMenu) return;
@@ -122,8 +122,23 @@ siteMenu.addEventListener('pointerleave', () => {
 siteMenu.addEventListener('focusin', event => setMenuPreview(event.target.closest('[data-menu-preview]')));
 previewWidth.addEventListener('change', () => setMenuPreview(null));
 motionPreference.addEventListener('change', () => {
-  if (motionPreference.matches) menuFilms.forEach(film => film.pause());
+  if (motionPreference.matches) siteMenu.querySelectorAll('video').forEach(film => film.pause());
 });
+
+function syncMenuLocation() {
+  const target = document.getElementById(location.hash.slice(1));
+  const page = target?.matches('.page-view') ? target : null;
+  const destination = page ? '#' + page.id : '#main';
+  for (const link of menuLinks) {
+    if (link.hash === destination) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  skipLink.hash = page ? page.id : 'journeys';
+  backToTop.hash = destination;
+  document.title = page ? page.querySelector('h1').textContent + ' | Clydach Mini Travel' : homeTitle;
+}
+window.addEventListener('hashchange', syncMenuLocation);
+syncMenuLocation();
 
 let pendingFrame = 0;
 let previousProgress = -1;
