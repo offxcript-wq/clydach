@@ -247,7 +247,8 @@ function paintJourney() {
 
   const bounds = sequence.getBoundingClientRect();
   const distance = Math.max(1, bounds.height - frame.offsetHeight);
-  const progress = Math.max(0, Math.min(1, -bounds.top / distance));
+  // Continue scrubbing while the services heading rises over the unpinned film.
+  const progress = Math.max(0, Math.min(1 + frame.offsetHeight / distance, -bounds.top / distance));
   const ticking = entrance < 1 && entranceStart !== null;
   if (progress === previousProgress && !ticking) return;
   if (ticking) {
@@ -259,8 +260,10 @@ function paintJourney() {
   // Finish the roof sequence first so all the seat rows are visible before entering.
   const busProgress = Math.min(progress / .675, 1);
   const overhead = Math.min(busProgress / .38, 1);
-  // Come to a stop at the drop-off before the services heading enters the frame.
-  const alongRoad = smoothStep(.64, .94, progress);
+  const windscreenAt = .675 * .93;
+  const roadProgress = Math.min(1, Math.max(0, (progress - windscreenAt) / (1.1 - windscreenAt)));
+  // Give the tracking shot room to show the whole minibus before services enter.
+  const alongRoad = roadProgress + .55 * roadProgress * (1 - roadProgress);
   const alongAisle = smoothStep(.53, .93, busProgress);
   const enterAisle = smoothStep(.40, .54, busProgress);
   const lookForward = smoothStep(.43, .55, busProgress);
@@ -297,11 +300,9 @@ function paintJourney() {
   frame.style.setProperty('--aisle-tilt', (9 * (1 - lookForward)) + 'deg');
   frame.style.setProperty('--film-opacity', lookForward);
   frame.style.setProperty('--glass-fallback', smoothStep(.75, .94, alongAisle));
-  frame.style.setProperty('--glass-hold', smoothStep(.985, 1, alongAisle) * (1 - smoothStep(0, .025, alongRoad)));
   frame.style.setProperty('--glass-scale', 1 + 1.8 * smoothStep(0, .26, alongRoad));
   frame.style.setProperty('--road-fallback', smoothStep(.05, .23, alongRoad));
-  frame.style.setProperty('--road-hold', smoothStep(.99, 1, alongRoad));
-  frame.style.setProperty('--road-scale', .89 + .11 * alongRoad);
+  frame.style.setProperty('--road-scale', 1.1 - .1 * alongRoad);
   frame.style.setProperty('--cabin-copy', 1 - smoothStep(0, .12, alongRoad));
   sequence.classList.toggle('near-services', progress > .94);
   // A shared windscreen frame joins the two five-second camera moves.

@@ -238,7 +238,6 @@ main:has(.page-view:target) > :is(.journey-sequence, #journeys, #area) { display
   position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; opacity: 0;
 }
 .menu-media .is-current { opacity: 1; }
-.menu-media [data-preview="safety"] { object-position: 57% center; }
 .menu-media [data-preview="fleet"] { background: radial-gradient(ellipse at 48% 35%, #93a8a5, #435959); }
 @media (min-width: 700px) {
   #site-menu.has-preview { width: calc(2 * var(--menu-column)); }
@@ -348,9 +347,6 @@ main:has(.page-view:target) > :is(.journey-sequence, #journeys, #area) { display
 }
 .aisle-film { display: none; pointer-events: none; }
 .arrival-still { display: contents; }
-@media (max-aspect-ratio: 3/4) {
-  .aisle-view :is(img, .aisle-film) { object-position: 56% 50%; }
-}
 .journey-sequence:not(.scroll-ready) .aisle-view figcaption { bottom: 207svh; }
 .aisle-view::after {
   content: ""; position: absolute; inset: 68% 0 0;
@@ -375,12 +371,12 @@ main:has(.page-view:target) > :is(.journey-sequence, #journeys, #area) { display
   }
   .scroll-ready .road-view {
     opacity: var(--road-fallback, 0);
-    transform: scale(calc(1.13 * var(--road-scale, .89)));
+    transform: scale(var(--road-scale, 1));
   }
-  .scroll-ready .aisle-film.is-ready ~ .arrival-still .road-view { opacity: var(--road-hold, 0); transform: none; }
+  .scroll-ready .aisle-film.is-ready ~ .arrival-still .road-view,
+  .scroll-ready .aisle-film.is-ready + .front-view { opacity: 0; }
   .scroll-ready .aisle-view figcaption, .scroll-ready .aisle-view::after { opacity: var(--cabin-copy, 1); }
   .scroll-ready.near-services .enter-link:not(:focus-visible) { visibility: hidden; }
-  .scroll-ready .aisle-film.is-ready + .front-view { opacity: var(--glass-hold, 0); }
   .scroll-ready .light-strip {
     inset-block: -55%; height: 210%; inset-inline: 27%;
     transform: rotate(var(--beam-angle, 0deg)) scaleX(var(--beam-scale, .83));
