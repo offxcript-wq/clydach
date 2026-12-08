@@ -3,6 +3,19 @@ const form = dialog.querySelector('form');
 const review = dialog.querySelector('.review');
 const heading = dialog.querySelector('h2');
 
+for (const field of form.querySelectorAll('[data-required-message]')) {
+  function clearMessage() {
+    field.setCustomValidity('');
+  }
+  field.addEventListener('invalid', () => {
+    clearMessage();
+    if (field.validity.valueMissing) field.setCustomValidity(field.dataset.requiredMessage);
+    else if (field.validity.typeMismatch) field.setCustomValidity(field.dataset.formatMessage);
+  });
+  field.addEventListener('input', clearMessage);
+  form.addEventListener('reset', clearMessage);
+}
+
 function showForm() {
   heading.textContent = 'Make an enquiry';
   review.hidden = true;

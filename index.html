@@ -32,9 +32,9 @@
       </picture>
       <picture>
         <source media="(max-aspect-ratio: 3/4)" srcset="assets/highway-transit-portrait.webp">
-        <img class="road-view" src="assets/highway-transit.webp" alt="The Clydach minibus travels along a divided motorway.">
+        <img class="road-view" src="assets/highway-transit.webp" alt="The Clydach minibus travels in the left-hand lane of a motorway.">
       </picture>
-      <figcaption>Inside the minibus<span>Passenger-eye concept view</span></figcaption>
+      <figcaption>Inside the minibus<span>Concept view from the aisle</span></figcaption>
     </figure>
     <p class="cabin-label">Passenger cabin<span>Overhead concept view</span></p>
     <header class="entry-nav">
@@ -70,7 +70,7 @@
       <button data-enquiry="Existing journey">Ask about an existing journey <span aria-hidden="true">→</span></button></div>
     </details>
   </section>
-  <aside class="poster" aria-label="Illustrated service area poster">
+  <aside class="poster" aria-label="South Wales and Somerset travel poster">
     <img src="assets/valley-poster.webp" alt="A copper and cream illustration of a minibus winding through a Welsh valley." loading="lazy">
     <div class="poster-caption"><span aria-hidden="true">↙</span> South Wales<br>&amp; Somerset</div>
   </aside>
@@ -78,7 +78,7 @@
 <section class="coverage" id="area" aria-labelledby="area-title" tabindex="-1">
   <h2 id="area-title">Areas covered</h2>
   <p>Travelling in South Wales or Somerset? Give us your pick-up point and destination and we’ll check the route.</p>
-  <button data-enquiry="Area coverage">Check a route <span aria-hidden="true">↗</span></button>
+  <button data-enquiry="Route enquiry">Check a route <span aria-hidden="true">↗</span></button>
 </section>
 <div class="site-pages">
   <header class="page-header"><a class="wordmark" href="#main" aria-label="Clydach Mini Travel home">Clydach<span>Mini Travel</span></a></header>
@@ -108,16 +108,16 @@
   <article class="page-view" id="page-areas-covered" tabindex="-1" aria-labelledby="page-areas-title">
     <div class="page-copy">
       <h1 id="page-areas-title">Areas covered</h1>
-      <p>We cover Swansea Valley and Neath Port Talbot in South Wales, as well as Somerset.</p>
+      <p>We cover the Swansea Valley and Neath Port Talbot in South Wales, as well as Somerset.</p>
       <p>Share your pick-up point and destination so we can check your route. Include any extra stops your group needs along the way.</p>
-      <button type="button" class="page-enquiry" data-enquiry="Area coverage">Check a route <span aria-hidden="true">↗</span></button>
+      <button type="button" class="page-enquiry" data-enquiry="Route enquiry">Check a route <span aria-hidden="true">↗</span></button>
     </div>
     <figure class="page-image"><img src="assets/valley-poster.webp" alt="A minibus follows the winding road through an illustrated Welsh valley." loading="lazy"></figure>
   </article>
   <article class="page-view" id="page-safety-and-standards" tabindex="-1" aria-labelledby="page-safety-title">
     <div class="page-copy">
       <h1 id="page-safety-title">Safety and standards</h1>
-      <p>Parents and carers can ask how drivers are vetted, how safeguarding works on a school route or who to speak to about a journey concern.</p>
+      <p>Parents and carers can ask how drivers are vetted, how safeguarding works on a school route or who to contact if they have a concern about a journey.</p>
       <p>If you’re arranging transport for a school or council, tell us which licensing, insurance or safeguarding documents you need to review.</p>
       <button type="button" class="page-enquiry" data-enquiry="">Ask a safety question <span aria-hidden="true">↗</span></button>
     </div>
@@ -134,7 +134,7 @@
     <div class="page-copy">
       <h1 id="page-contact-title">Contact</h1>
       <p>For a new journey, include your travel date, pick-up point, destination and passenger numbers.</p>
-      <p>For a question about an existing journey, choose “Existing journey” in the form and include the date and route.</p>
+      <p>For a question about an existing journey, choose ‘Existing journey’ in the form and include the date and route.</p>
       <button type="button" class="page-enquiry" data-enquiry="">Make an enquiry <span aria-hidden="true">↗</span></button>
     </div>
   </article>
@@ -176,11 +176,11 @@
   <h2 id="form-title">Make an enquiry</h2>
   <p class="notice">Design preview. Use sample details to try the form. Enquiries stay in this window.</p>
   <form>
-    <label>Enquiry type<select name="type"><option>General enquiry</option><option>School or council transport</option><option>Private hire</option><option>Existing journey</option><option>Area coverage</option></select></label>
-    <label>Your name<input name="name" autocomplete="off" required maxlength="120"></label>
-    <label>Email address<input type="email" name="email" autocomplete="off" required maxlength="254"></label>
-    <label>Your message<textarea name="message" rows="3" required maxlength="2000"></textarea></label>
-    <button class="pill dark" type="submit">Review enquiry <span aria-hidden="true">→</span></button>
+    <label>Enquiry type<select name="type"><option>General enquiry</option><option>School or council transport</option><option>Private hire</option><option>Existing journey</option><option>Route enquiry</option></select></label>
+    <label>Your name<input name="name" autocomplete="off" required maxlength="120" data-required-message="Enter your name."></label>
+    <label>Email address<input type="email" name="email" autocomplete="off" required maxlength="254" data-required-message="Enter your email address." data-format-message="Enter an email address in the correct format, such as name@example.com."></label>
+    <label>Your message<textarea name="message" rows="3" required maxlength="2000" data-required-message="Enter a message about your enquiry."></textarea></label>
+    <button class="pill dark" type="submit">Review your enquiry <span aria-hidden="true">→</span></button>
   </form>
   <div class="review" hidden><dl></dl><button class="pill dark" type="button" id="edit">Edit details</button><button type="button" class="finish">Finish preview</button></div>
 </dialog>
