@@ -331,13 +331,22 @@ main:has(.page-view:target) > :is(.journey-sequence, #journeys, #area) { display
 .cabin-label, .aisle-view figcaption {
   position: absolute;
   left: var(--edge);
+  right: var(--edge);
+  pointer-events: none;
   bottom: 7svh;
   font-size: clamp(22px, 3.3vw, 56px);
   line-height: 1.05;
   letter-spacing: -.055em;
   text-shadow: 0 1px 8px var(--ink);
 }
-.cabin-label span, .aisle-view figcaption span { display: block; margin-top: 9px; font-size: 13px; letter-spacing: .02em; }
+.cabin-label span, .aisle-view figcaption span {
+  display: block;
+  max-width: 42ch;
+  margin-top: 9px;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
 
 .journey-sequence:not(.scroll-ready) .cabin-label { bottom: 307svh; }
 .aisle-view { position: absolute; margin: 0; inset: 200svh 0 0; overflow: hidden; }

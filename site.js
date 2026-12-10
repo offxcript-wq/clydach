@@ -308,7 +308,7 @@ function paintJourney() {
   frame.style.setProperty('--opening', (-21 + 175 * crossing) + '%');
   frame.style.setProperty('--roof-scale', 1 + .09 * crossing);
   frame.style.setProperty('--roof-opacity', 1 - smoothStep(.59, .75, overhead));
-  frame.style.setProperty('--caption', smoothStep(.61, .76, overhead) * (1 - enterAisle));
+  frame.style.setProperty('--caption', smoothStep(.61, .76, overhead) * (1 - smoothStep(.35, .43, busProgress)));
   frame.style.setProperty('--outside-copy', 1 - smoothStep(.23, .39, overhead));
   frame.style.setProperty('--aisle-opacity', enterAisle);
   frame.style.setProperty('--aisle-scale', 1.08 - .08 * lookForward + .10 * alongAisle);
@@ -318,7 +318,7 @@ function paintJourney() {
   frame.style.setProperty('--glass-scale', 1 + .12 * smoothStep(0, .26, alongRoad));
   frame.style.setProperty('--road-fallback', smoothStep(.05, .23, alongRoad));
   frame.style.setProperty('--road-scale', 1.1 - .1 * alongRoad);
-  frame.style.setProperty('--cabin-copy', 1 - smoothStep(0, .12, alongRoad));
+  frame.style.setProperty('--cabin-copy', smoothStep(.44, .53, busProgress) * (1 - smoothStep(.40, .78, alongAisle)));
   sequence.classList.toggle('near-services', progress > .94);
   // A shared windscreen frame joins the two five-second camera moves.
   targetFilmTime = Math.round((alongAisle + alongRoad) * 120) / 24;
